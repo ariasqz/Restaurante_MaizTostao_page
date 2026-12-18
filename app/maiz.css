@@ -38,7 +38,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;background:#fff;border:1px solid #E6DAC3;color:#1C1917;font-weight:600;font-size:12px;text-decoration:none}
   .mbar .mb-main{flex-direction:row;gap:8px;background:#E6B800;border-color:#E6B800;font-size:15px}
   body{padding-bottom:88px}
-  .hero-in{padding-bottom:230px!important}
   .hero-anita{right:4px!important;bottom:8px!important;transform:scale(.55);transform-origin:right bottom}
   #inicio h1{font-size:48px!important}
 }
@@ -366,7 +365,7 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
 /* Header */
 .hdr-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .hdr-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.hdr-logo{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.hdr-logo{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .hdr-name{display:flex;flex-direction:column;line-height:1.15}
 .hdr-title{font-family:var(--font-arvo),Georgia,serif;font-weight:700;font-size:18px}
 .hdr .hdr-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
@@ -476,7 +475,6 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
 .site-foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .site-foot-nav{display:flex;gap:20px}
 .site-foot-nav a{color:#F5F0E6}
-.site-foot-love{display:flex;align-items:center;gap:10px}
 
 /* Botón de WhatsApp original: en móvil sube por encima de la barra inferior */
 .wa-float{transition:opacity .2s,transform .2s,visibility .2s}
@@ -485,7 +483,19 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
 /* Ajustes finales */
 .site h3{font-weight:700}
 @media (max-width:760px){
-  /* en móvil Anita saluda desde la izquierda para no chocar con el botón de WhatsApp */
-  .hero-anita{right:auto!important;left:4px;transform-origin:left bottom}
+  /* Móvil: Anita entra en el flujo del hero, debajo de los datos, completa y sin chocar
+     con el botón de WhatsApp ni la barra inferior. Las capas son porcentuales: basta con
+     cambiar el tamaño del botón. */
+  .hero-in{padding:40px 20px 36px!important;gap:18px}
+  .hero-anita{position:relative!important;right:auto!important;bottom:auto!important;transform:none!important;order:10;align-self:center;margin-top:34px}
+  .anita-wave{width:150px;height:238px}
+  .anita-wave .bub{top:-34px;font-size:14px;padding:8px 13px}
+  .hero{min-height:0}
+  /* Menú: la mesera queda a la derecha, apenas apoyada sobre la primera tarjeta */
+  .ms-wrap{margin:-4px 0 -26px}
+  /* Celebraciones: centrada para que el globo no se corte en el borde */
+  .party{margin:28px auto 0!important}
 }
+@media (max-width:380px){.anita-wave{width:132px;height:209px}}
+.hdr.scrolled .hdr-logo{filter:none}
 @media (max-width:640px){.rv-cta{padding-right:118px}}

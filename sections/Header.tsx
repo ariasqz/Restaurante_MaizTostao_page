@@ -47,7 +47,7 @@ export default function Header() {
     <header className={`hdr${scrolled ? ' scrolled' : ''}`}>
       <div className="hdr-in">
         <a href="#inicio" className="hdr-brand">
-          <Image src="/img/logo.webp" alt="Logo de Maíz Tostáo" width={44} height={44} priority className="hdr-logo" />
+          <Image src="/img/logo.webp" alt="Logo de Maíz Tostáo" width={48} height={48} priority className="hdr-logo" />
           <span className="hdr-name">
             <span className="hdr-title">Maíz Tostáo</span>
             <span className="hdr-sub">Restaurante</span>

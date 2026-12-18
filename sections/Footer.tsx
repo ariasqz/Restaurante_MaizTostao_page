@@ -1,4 +1,3 @@
-import AnitaSalta from '@/components/anita/AnitaSalta';
 import { FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/site';
 
 export default function Footer() {
@@ -14,10 +13,7 @@ export default function Footer() {
             Facebook
           </a>
         </nav>
-        <div className="site-foot-love">
-          <AnitaSalta anim="idle" width={40} height={64} />
-          Hecho con amor en Pinchote, Santander
-        </div>
+        <span>Hecho con amor en Pinchote, Santander</span>
       </div>
     </footer>
   );
