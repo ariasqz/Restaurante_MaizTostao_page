@@ -1,4 +1,4 @@
-# Maíz Tostáo Restaurante 🌽
+# Maíz Tostáo Restaurante 
 
 Sitio web oficial de **Maíz Tostáo**, restaurante de cocina de autor santandereana y peruana en Pinchote, Santander (a 1 km de San Gil).
 
