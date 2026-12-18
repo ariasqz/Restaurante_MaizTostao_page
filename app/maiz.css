@@ -279,7 +279,8 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
   .party .anita{width:130px!important;height:208px!important}
   .map-anita{right:8px;top:10px}.map-anita .anita{width:70px!important;height:112px!important}.map-anita .say{right:70px;top:30px;font-size:13px}
 }
-@media (prefers-reduced-motion:reduce){.party .say,.map-anita .say{opacity:1;scale:1;translate:0 0}[data-anim=asomar] .rig{translate:0 0}.party .say{translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){.party .say,.map-anita .say{opacity:1;scale:1;translate:0 0}[data-anim=asomar] .rig{translate:0 0}}
+@media (prefers-reduced-motion:reduce) and (min-width:761px){.party .say{translate:-50% 0}}
 
 /* Anita mesera (Menú): capas del PNG oficial animadas por CSS */
 .ms-wrap{position:relative;height:0;z-index:2;margin-bottom:-44px}
@@ -493,9 +494,16 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
   .hero{min-height:0}
   /* Menú: la mesera queda a la derecha, apenas apoyada sobre la primera tarjeta */
   .ms-wrap{margin:-4px 0 -26px}
-  /* Celebraciones: centrada para que el globo no se corte en el borde */
-  .party{margin:28px auto 0!important}
+  /* Celebraciones: Anita más pequeña, a la derecha de los botones */
+  .celebr-actions{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:end;gap:8px;margin-top:34px}
+  .celebr-actions .row-wrap{flex-direction:column;align-items:flex-start;gap:12px}
+  .celebr-actions .btn-lg{min-height:48px;padding:12px 18px;font-size:15px;white-space:normal}
+  .party{position:relative!important;right:auto!important;bottom:auto!important;margin:0!important;width:92px!important;height:147px!important}
+  .party .anita{width:92px!important;height:147px!important}
+  .party .say{left:auto;right:-6px;top:-34px;translate:0 0;font-size:12px;padding:7px 10px;animation:say-bob-r 2.4s ease-in-out infinite}
+  .party .say::after{left:auto;right:30px;margin-left:0}
+  @keyframes say-bob-r{0%,100%{translate:0 0}50%{translate:0 -4px}}
 }
-@media (max-width:380px){.anita-wave{width:132px;height:209px}}
+@media (max-width:380px){.anita-wave{width:132px;height:209px}.celebr-actions .btn-lg{font-size:14px;padding:12px 15px;gap:8px}}
 .hdr.scrolled .hdr-logo{filter:none}
 @media (max-width:640px){.rv-cta{padding-right:118px}}

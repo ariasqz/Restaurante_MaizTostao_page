@@ -1,8 +1,10 @@
 // Últimas publicaciones de Instagram, solo en el servidor.
 //
-// Con INSTAGRAM_ACCESS_TOKEN (token de larga duración de la API de Instagram) se leen las
-// publicaciones reales y se refrescan cada hora (ISR). Sin token, o si Instagram falla,
-// se muestran las publicaciones fijas de abajo: la página nunca se rompe ni falla el build.
+// El sitio es estático (GitHub Pages): las publicaciones se leen al construir la página.
+// Con INSTAGRAM_ACCESS_TOKEN (token de larga duración de la API de Instagram, guardado como
+// secreto del repositorio) se muestran las reales; el flujo de despliegue reconstruye el sitio
+// cada día para mantenerlas al día. Sin token, o si Instagram falla, se muestran las
+// publicaciones fijas de abajo: la página nunca se rompe ni falla el build.
 
 export type InstagramPost = {
   id: string;
@@ -12,7 +14,6 @@ export type InstagramPost = {
   isVideo: boolean;
 };
 
-const REVALIDATE_SECONDS = 60 * 60;
 const TIMEOUT_MS = 5000;
 
 // Respaldo: publicaciones seleccionadas (imágenes en Cloudinary).
@@ -46,7 +47,7 @@ export async function getLatestInstagramPosts(limit = 6): Promise<{ posts: Insta
 
   try {
     const res = await fetch(url, {
-      next: { revalidate: REVALIDATE_SECONDS, tags: ['instagram'] },
+      cache: 'no-store',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok) {

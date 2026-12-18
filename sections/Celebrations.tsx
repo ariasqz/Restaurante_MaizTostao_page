@@ -13,16 +13,18 @@ export default function Celebrations() {
             Reserva tu mesa con decoración para cumpleaños, aniversarios o bautizos. Te confirmamos la disponibilidad por WhatsApp.
           </p>
         </div>
-        <div className="row-wrap" data-reveal="">
-          <a href="#reservar" data-reserve="" className="pill btn btn-gold btn-lg">
-            Reservar con decoración
-          </a>
-          <a href={EVENTOS_PDF} target="_blank" rel="noopener noreferrer" type="application/pdf" className="pill btn btn-outline-brown btn-lg">
-            <DownloadIcon />
-            Menú para eventos (PDF)
-          </a>
+        <div className="celebr-actions">
+          <div className="row-wrap" data-reveal="">
+            <a href="#reservar" data-reserve="" className="pill btn btn-gold btn-lg">
+              Reservar con decoración
+            </a>
+            <a href={EVENTOS_PDF} target="_blank" rel="noopener noreferrer" type="application/pdf" className="pill btn btn-outline-brown btn-lg">
+              <DownloadIcon />
+              Menú para eventos (PDF)
+            </a>
+          </div>
+          <AnitaFiesta />
         </div>
-        <AnitaFiesta />
       </div>
     </section>
   );

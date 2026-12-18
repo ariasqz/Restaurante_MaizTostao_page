@@ -16,9 +16,6 @@ import ReservationHost from '@/components/ReservationHost';
 import SiteEffects from '@/components/SiteEffects';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
 
-// Las publicaciones de Instagram se regeneran como máximo cada hora.
-export const revalidate = 3600;
-
 export default function Home() {
   return (
     <div className="site anim-auto">

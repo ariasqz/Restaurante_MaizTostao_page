@@ -18,7 +18,7 @@ Sitio web oficial de **Maíz Tostáo**, restaurante de cocina de autor santander
 - Secciones de **Nosotros** (video), **Platos destacados**, **Celebraciones**, **Noticias y eventos**, **Reseñas de Google**, **Visítanos** (mapa) y **últimas publicaciones de Instagram**.
 - Botón flotante de **WhatsApp** y barra de acciones rápidas en el celular.
 - SEO: metadatos Open Graph, datos estructurados `Restaurant` (schema.org) y `sitemap.xml`.
-- Accesible y liviano: respeta *reducir movimiento*, pausa las animaciones fuera de pantalla y la mayoría de secciones se entregan como HTML sin JavaScript.
+- Accesible y liviano: respeta *reducir movimiento*, pausa las animaciones fuera de pantalla y el sitio se publica como HTML estático.
 
 ## Tecnologías
 
@@ -28,7 +28,8 @@ Sitio web oficial de **Maíz Tostáo**, restaurante de cocina de autor santander
 | Lenguaje | TypeScript |
 | Estilos | CSS propio (`app/maiz.css`) + Tailwind CSS 3 |
 | Fuentes | Arvo y Figtree, incluidas en `app/fonts` (licencia OFL) |
-| Imágenes | `next/image` (locales en `public/img`, remotas en Cloudinary) |
+| Imágenes | WebP locales en `public/img` y `public/mascota`; remotas en Cloudinary |
+| Hosting | GitHub Pages (exportación estática de Next.js) |
 
 ## Correr el proyecto en tu computador
 
@@ -42,8 +43,8 @@ npm run dev        # http://localhost:3000
 Para probar la versión de producción:
 
 ```bash
-npm run build
-npm start
+npm run build      # genera out/
+npx serve out      # sirve la versión estática
 ```
 
 ## Estructura
@@ -81,20 +82,26 @@ public/
 La sección de Instagram funciona sin configurar nada: muestra publicaciones fijas. Para que muestre las **últimas publicaciones reales** automáticamente:
 
 1. Crea un token de larga duración de la API de Instagram (la cuenta debe ser profesional).
-2. Agrega la variable de entorno `INSTAGRAM_ACCESS_TOKEN` en tu hosting (o en `.env.local` para pruebas). Mira `.env.example`.
-3. El sitio consulta Instagram como máximo una vez por hora. Si el token vence (cada 60 días) o Instagram falla, vuelve solo a las publicaciones fijas: la página nunca se rompe.
+2. Guárdalo como secreto del repositorio `INSTAGRAM_ACCESS_TOKEN` (ver *Despliegue*), o en `.env.local` para pruebas. Mira `.env.example`.
+3. Las publicaciones se leen al construir el sitio (en cada despliegue y una vez al día). Si el token vence (cada 60 días) o Instagram falla, se muestran las publicaciones fijas: la página nunca se rompe.
 
 > Nunca subas el token al repositorio: `.env*` está en `.gitignore`.
 
 ## Despliegue
 
-Cada cambio que llega a la rama `main` se publica en [maiztostao.com.co](https://maiztostao.com.co). Antes de subir, verifica que compile:
+El sitio está en **GitHub Pages** con el dominio `maiztostao.com.co` (archivo `public/CNAME`).
+
+- Cada push a `main` ejecuta el flujo [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): instala dependencias, corre `npm run build` (genera la carpeta estática `out/`) y la publica en la rama `gh-pages`, que es la que sirve GitHub Pages.
+- También corre cada día a las 6:17 a. m. (hora de Colombia) para refrescar las publicaciones de Instagram, y se puede lanzar a mano desde la pestaña **Actions → Deploy to GitHub Pages → Run workflow**.
+- Para las publicaciones reales de Instagram, guarda el token como secreto del repositorio: **Settings → Secrets and variables → Actions → New repository secret**, con el nombre `INSTAGRAM_ACCESS_TOKEN`.
+
+Antes de subir cambios, verifica que compile:
 
 ```bash
 npm run build
 ```
 
-El build no necesita internet para las fuentes (están en el repositorio), y la carpeta `.next` no se versiona: el hosting la genera en cada despliegue.
+> No edites la rama `gh-pages` a mano: se reemplaza en cada despliegue.
 
 ---
 
