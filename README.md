@@ -16,7 +16,7 @@ Sitio web oficial de **Maíz Tostáo**, restaurante de cocina de autor santander
 - **Reserva en línea por pasos** (decoración, fecha y hora, datos y confirmación) que termina en WhatsApp.
 - **Carta en PDF** descargable (`public/Docs/Carta.pdf`) y menú de eventos.
 - Secciones de **Nosotros** (video), **Platos destacados**, **Celebraciones**, **Noticias y eventos**, **Reseñas de Google**, **Visítanos** (mapa) y **últimas publicaciones de Instagram**.
-- Botón flotante de **WhatsApp** y barra de acciones rápidas en el celular.
+- Botón flotante de **WhatsApp**.
 - SEO: metadatos Open Graph, datos estructurados `Restaurant` (schema.org) y `sitemap.xml`.
 - Accesible y liviano: respeta *reducir movimiento*, pausa las animaciones fuera de pantalla y el sitio se publica como HTML estático.
 

@@ -15,8 +15,8 @@ const NAV = [
 
 /**
  * Barra superior: transparente sobre el hero y blanca al bajar.
- * Marca la sección visible en el menú. En móvil se oculta el menú
- * y las acciones pasan a la barra inferior (MobileBar).
+ * Marca la sección visible en el menú. En móvil se ocultan el menú y el botón;
+ * la reserva queda en el inicio y en Celebraciones, y WhatsApp en el botón flotante.
  */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

@@ -11,7 +11,6 @@ import Contact from '@/sections/Contact';
 import Instagram from '@/sections/Instagram';
 import Footer from '@/sections/Footer';
 import BackToTop from '@/components/BackToTop';
-import MobileBar from '@/components/MobileBar';
 import ReservationHost from '@/components/ReservationHost';
 import SiteEffects from '@/components/SiteEffects';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
@@ -32,7 +31,6 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
-      <MobileBar />
       <WhatsAppWidget />
       <ReservationHost />
       <SiteEffects />

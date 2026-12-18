@@ -31,17 +31,12 @@ body{overflow-x:clip}
 @media (hover:hover){.anim-auto .card:hover .bi-a,.anim-auto .card:focus-within .bi-a{animation:var(--a);animation-delay:var(--d,0s)}}
 @media (hover:none){.anim-auto .card .bi-a{animation:var(--a);animation-delay:var(--d,0s)}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E6B800;outline-offset:2px}
-.mbar{display:none}
 @media (max-width:760px){
   .hdr nav,.hdr .hdr-cta{display:none!important}
-  .mbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#FBF7EE;border-top:1px solid #EAE2D2;transition:opacity .2s,transform .2s,visibility .2s}
-  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;background:#fff;border:1px solid #E6DAC3;color:#1C1917;font-weight:600;font-size:12px;text-decoration:none}
-  .mbar .mb-main{flex-direction:row;gap:8px;background:#E6B800;border-color:#E6B800;font-size:15px}
-  body{padding-bottom:88px}
   .hero-anita{right:4px!important;bottom:8px!important;transform:scale(.55);transform-origin:right bottom}
   #inicio h1{font-size:48px!important}
 }
-body.modal-open .mbar,body.modal-open .wa-float{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px)}
+body.modal-open .wa-float{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px)}
 .rsv{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
 .rsv[hidden]{display:none}
 .rsv-back{position:absolute;inset:0;background:rgba(20,14,8,.62)}
@@ -477,9 +472,8 @@ figure:hover img{box-shadow:0 18px 40px rgba(28,25,23,.18)}
 .site-foot-nav{display:flex;gap:20px}
 .site-foot-nav a{color:#F5F0E6}
 
-/* Botón de WhatsApp original: en móvil sube por encima de la barra inferior */
+/* Botón de WhatsApp original: se oculta mientras la reserva está abierta */
 .wa-float{transition:opacity .2s,transform .2s,visibility .2s}
-@media (max-width:760px){.wa-float{bottom:calc(92px + env(safe-area-inset-bottom))!important;right:16px!important}}
 
 /* Ajustes finales */
 .site h3{font-weight:700}
