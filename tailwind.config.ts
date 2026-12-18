@@ -12,8 +12,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['Arvo', 'serif'],
-        serif: ['Arvo', 'serif'],
+        sans: ['var(--font-figtree)', 'Segoe UI', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-arvo)', 'Georgia', 'serif'],
       },
       colors: {
         border: 'hsl(var(--border))',

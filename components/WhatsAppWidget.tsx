@@ -17,7 +17,7 @@ const WhatsAppWidget = () => {
   const message = encodeURIComponent('¡Hola Maíz Tostao! 🌽 Quisiera obtener más información.');
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div className="wa-float fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
 
       {/* Tarjeta del chat */}
       {isOpen && (

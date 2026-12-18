@@ -5,6 +5,7 @@ import {
   X, ChevronLeft, ChevronRight, Check, Calendar, Clock,
   User, Users, Phone, MessageCircle, Copy, CheckCircle, ZoomIn,
 } from 'lucide-react';
+import AnitaRig, { type AnitaAnim } from '@/components/anita/AnitaRig';
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 interface Service {
@@ -99,6 +100,7 @@ const TIME_SLOTS = [
 ];
 
 const STEPS = ['Servicio', 'Fecha y hora', 'Información', 'Confirmación'];
+const ANITA_BY_STEP: AnitaAnim[] = ['curiosa', 'idle', 'feliz', 'fiesta'];
 const MONTH_NAMES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 const DAY_NAMES = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
 
@@ -258,9 +260,23 @@ const ReservationModal = ({ onClose }: { onClose: () => void }) => {
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // modal-open oculta el botón de WhatsApp y la barra móvil mientras se reserva
+    document.body.classList.add('modal-open');
     const t = setTimeout(() => setMounted(true), 15);
-    return () => { clearTimeout(t); document.body.style.overflow = prev; };
+    return () => {
+      clearTimeout(t);
+      document.body.style.overflow = prev;
+      document.body.classList.remove('modal-open');
+    };
   }, []);
+
+  // Escape cierra la reserva (si el visor de fotos está abierto, cierra solo el visor)
+  useEffect(() => {
+    if (lightbox) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox, onClose]);
 
   const sinDeco = selectedService?.id === 'sin-decoracion';
 
@@ -540,7 +556,7 @@ const ReservationModal = ({ onClose }: { onClose: () => void }) => {
         style={{ backgroundColor: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)' }}
         onClick={e => e.target === e.currentTarget && onClose()}
       >
-        <div className={[
+        <div role="dialog" aria-modal="true" aria-labelledby="rsv-title" className={[
           'relative bg-white flex flex-col overflow-hidden shadow-2xl',
           'w-full rounded-t-3xl sm:rounded-3xl',
           'max-h-[93svh] sm:max-h-[88vh] sm:max-w-2xl',
@@ -600,11 +616,15 @@ const ReservationModal = ({ onClose }: { onClose: () => void }) => {
 
               {/* Cabecera del modal */}
               <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-gray-100 bg-gray-50/80 flex-shrink-0">
-                <div className="min-w-0 pr-2">
-                  <p className="hidden sm:block text-xs text-gray-400 font-medium uppercase tracking-wide">Paso {step + 1} de {STEPS.length}</p>
-                  <h3 className="font-bold text-gray-900 text-base sm:text-lg leading-tight truncate">{stepTitles[step]}</h3>
+                <div className="min-w-0 pr-2 flex items-center gap-2.5">
+                  {/* Anita reacciona en cada paso */}
+                  <AnitaRig anim={ANITA_BY_STEP[step]} width={40} height={64} lazy={false} className="shrink-0 -my-2" />
+                  <div className="min-w-0">
+                    <p className="hidden sm:block text-xs text-gray-400 font-medium uppercase tracking-wide">Paso {step + 1} de {STEPS.length}</p>
+                    <h3 id="rsv-title" className="font-bold text-gray-900 text-base sm:text-lg leading-tight truncate">{stepTitles[step]}</h3>
+                  </div>
                 </div>
-                <button onClick={onClose}
+                <button onClick={onClose} aria-label="Cerrar reserva" autoFocus
                   className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 active:bg-gray-300 flex items-center justify-center transition-colors flex-shrink-0 touch-manipulation">
                   <X className="w-4 h-4 text-gray-600" />
                 </button>

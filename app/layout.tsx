@@ -1,17 +1,77 @@
 import type { Metadata } from 'next';
-import { Arvo } from 'next/font/google';
+import type { Viewport } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
+import './maiz.css';
 import PageLoader from '@/components/PageLoader';
+import { INSTAGRAM_URL, FACEBOOK_URL, SITE_URL, WHATSAPP_NUMBER } from '@/lib/site';
 
-// Fuente Arvo cargada con Next.js Font (optimizada, sin FOUC)
-const arvo = Arvo({
-  weight: ['400', '700'],
-  subsets: ['latin'],
+// Fuentes incluidas en el repositorio (app/fonts, licencia OFL): el build no depende
+// de descargar nada de Google Fonts, así el despliegue no falla por red.
+// Arvo para títulos, Figtree para el texto.
+const arvo = localFont({
+  src: [
+    { path: './fonts/arvo-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/arvo-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/arvo-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
+  variable: '--font-arvo',
+  fallback: ['Georgia', 'serif'],
 });
+const figtree = localFont({
+  src: [
+    { path: './fonts/figtree-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/figtree-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/figtree-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/figtree-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  display: 'swap',
+  variable: '--font-figtree',
+  fallback: ['Segoe UI', 'system-ui', 'sans-serif'],
+});
+
+export const viewport: Viewport = {
+  themeColor: '#15110D',
+};
+
+// Datos estructurados para Google (ficha local del restaurante).
+const restaurantJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: 'Maíz Tostáo Restaurante',
+  url: SITE_URL,
+  image: `${SITE_URL}/img/hero-lomo-saltado.webp`,
+  logo: `${SITE_URL}/img/logo.webp`,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  servesCuisine: ['Santandereana', 'Peruana', 'Cocina de autor'],
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Km 1 vía San Gil – Pinchote',
+    addressLocality: 'Pinchote',
+    addressRegion: 'Santander',
+    addressCountry: 'CO',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 6.541, longitude: -73.1696 },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '11:30',
+      closes: '20:00',
+    },
+  ],
+  menu: `${SITE_URL}/Docs/Carta.pdf`,
+  acceptsReservations: true,
+  sameAs: [INSTAGRAM_URL, FACEBOOK_URL],
+  description: 'Restaurante de cocina de autor santandereana y peruana en Pinchote, Santander, a 1 km de San Gil.',
+};
 
 // Metadatos SEO — equivale al <head> del index.html original
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: 'Maiz Tostao Restaurante | Cocina Santandereana y Peruana',
   description:
     'Restaurante Maiz Tostao en Pinchote, Santander. Fusión de cocina santandereana y peruana con ingredientes frescos y sabores auténticos. ¡Reserva tu mesa!',
@@ -49,7 +109,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={arvo.className}>
+    <html lang="es" className={`${arvo.variable} ${figtree.variable}`}>
       <body>
         {/* Loader de página — se oculta vía JS en entry-client, con noscript queda oculto */}
         <noscript>
@@ -71,6 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <PageLoader />
         {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }} />
       </body>
     </html>
   );

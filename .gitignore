@@ -1,4 +1,13 @@
 node_modules/
 .next/
+out/
 dist/
 .DS_Store
+*.tsbuildinfo
+
+# variables de entorno (nunca subir tokens)
+.env*
+!.env.example
+
+# logs
+npm-debug.log*

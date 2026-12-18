@@ -26,16 +26,8 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
-    font-family: 'Arvo', serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Arvo', serif;
+    font-family: var(--font-figtree), 'Segoe UI', system-ui, sans-serif;
   }
 }
 
