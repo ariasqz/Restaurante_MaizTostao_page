@@ -42,7 +42,7 @@ const restaurantJsonLd = {
   name: 'Maíz Tostáo Restaurante',
   url: SITE_URL,
   image: `${SITE_URL}/img/hero-lomo-saltado.webp`,
-  logo: `${SITE_URL}/img/logo.webp`,
+  logo: `${SITE_URL}/icon-512.png`,
   telephone: `+${WHATSAPP_NUMBER}`,
   servesCuisine: ['Santandereana', 'Peruana', 'Cocina de autor'],
   priceRange: '$$',
@@ -84,12 +84,14 @@ export const metadata: Metadata = {
     title: 'Maiz Tostao | Cocina Santandereana y Peruana',
     description:
       'Fusión de sabores auténticos en Pinchote, Santander. Reserva tu mesa o pide a domicilio. ¡Ven y vive la experiencia!',
+    // Imagen al compartir el enlace (WhatsApp, Facebook...): el logo del restaurante.
     images: [
       {
-        url: 'https://res.cloudinary.com/dwhbqktyy/image/upload/v1777004357/lomo-saltado-1_jyuvo1.jpg',
+        url: '/og-maiz-tostao.jpg',
         width: 1200,
         height: 630,
-        alt: 'Plato estrella de Maiz Tostao Restaurante',
+        type: 'image/jpeg',
+        alt: 'Logo de Maíz Tostáo Restaurante',
       },
     ],
     url: 'https://maiztostao.com.co',
@@ -99,11 +101,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Maiz Tostao | Cocina Santandereana y Peruana',
     description: 'Fusión de sabores auténticos en Pinchote, Santander. ¡Reserva tu mesa!',
-    images: ['https://res.cloudinary.com/dwhbqktyy/image/upload/v1777004357/lomo-saltado-1_jyuvo1.jpg'],
+    images: ['/og-maiz-tostao.jpg'],
   },
   icons: {
-    icon: 'https://res.cloudinary.com/dwhbqktyy/image/upload/v1777004528/logo_y57zko.png',
-    apple: 'https://res.cloudinary.com/dwhbqktyy/image/upload/v1777004528/logo_y57zko.png',
+    icon: [{ url: '/icon-512.png', type: 'image/png', sizes: '512x512' }],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
   },
 };
 
